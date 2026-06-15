@@ -1,0 +1,6 @@
+{
+  "name": "Bhat Imported Clothes",
+  "description": "High-end premium e-commerce experience showcasing exclusive global fashion trends with luxury minimalist visual layouts, live variant tracking, side-cart, custom sizing recommendations, and a detailed backend admin dashboard for order, inventory, and Coupon pipelines.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
