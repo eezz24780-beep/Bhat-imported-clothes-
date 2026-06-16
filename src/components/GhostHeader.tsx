@@ -1,12 +1,12 @@
 import { useState, useEffect } from "react";
-import { ShoppingBag, Settings, Store, Globe, Award, ShieldAlert, User } from "lucide-react";
+import { ShoppingBag, Settings, Store, Globe, Award, ShieldAlert, User, Menu, X } from "lucide-react";
 
 interface GhostHeaderProps {
   cartCount: number;
   onCartOpen: () => void;
   onAccountOpen: () => void;
-  currentView: "shop" | "admin";
-  setCurrentView: (view: "shop" | "admin") => void;
+  currentView: "shop" | "admin" | "about" | "contact";
+  setCurrentView: (view: "shop" | "admin" | "about" | "contact") => void;
   onCategoryFilter: (category: string) => void;
   activeCategory: string;
 }
@@ -21,6 +21,7 @@ export default function GhostHeader({
   activeCategory
 }: GhostHeaderProps) {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -45,8 +46,57 @@ export default function GhostHeader({
     >
       <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
         
-        {/* Brand Information & Interactive View Toggle */}
+        {/* Brand Information & Menu Button */}
         <div className="flex items-center gap-6">
+          <div className="relative group">
+            <button
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              className={`p-2 transition-all duration-300 hover:bg-black/5 rounded-none flex items-center gap-2 cursor-pointer ${
+                isScrolled ? "text-luxury-black" : "text-luxury-black md:text-white"
+              }`}
+            >
+              {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              <span className="text-[10px] uppercase tracking-[0.2em] font-bold hidden sm:block">Menu</span>
+            </button>
+
+            {isMenuOpen && (
+              <div className="absolute top-full left-0 mt-2 w-48 bg-white border border-gray-100 shadow-xl py-2 z-50">
+                {[
+                  { label: "Home", view: "shop" },
+                  { label: "Collections", view: "shop", action: () => {
+                    const el = document.getElementById("catalog-curation");
+                    el?.scrollIntoView({ behavior: "smooth" });
+                  }},
+                  { label: "About", view: "about" },
+                  { label: "Contact", view: "contact" }
+                ].map((item) => (
+                  <button
+                    key={item.label}
+                    onClick={() => {
+                      setCurrentView(item.view as any);
+                      if (item.action) item.action();
+                      setIsMenuOpen(false);
+                    }}
+                    className="w-full text-left px-6 py-3 text-[10px] uppercase tracking-widest font-semibold text-luxury-black hover:bg-neutral-50 transition-colors cursor-pointer"
+                  >
+                    {item.label}
+                  </button>
+                ))}
+                <div className="h-[1px] bg-gray-100 my-1" />
+                <button
+                  onClick={() => {
+                    setCurrentView("admin");
+                    setIsMenuOpen(false);
+                  }}
+                  className="w-full text-left px-6 py-3 text-[10px] uppercase tracking-widest font-semibold text-gray-400 hover:text-luxury-black hover:bg-neutral-50 transition-colors cursor-pointer flex items-center gap-2"
+                >
+                  <Settings className="w-3 h-3" />
+                  Admin Console
+                </button>
+              </div>
+            )}
+          </div>
+
           <div className="flex flex-col">
             <span
               className={`font-serif text-lg tracking-[0.25em] h-6 flex items-center transition-colors duration-300 ${
@@ -62,32 +112,6 @@ export default function GhostHeader({
             >
               Imported Clothes
             </span>
-          </div>
-
-          {/* Quick View Switcher button with elegant border style */}
-          <div className="hidden sm:flex items-center gap-1 bg-black/5 p-1 rounded-none border border-black/10">
-            <button
-              onClick={() => setCurrentView("shop")}
-              className={`px-3 py-1 text-[10px] uppercase font-semibold tracking-widest transition-all duration-300 flex items-center gap-1 leading-none cursor-pointer ${
-                currentView === "shop"
-                  ? "bg-luxury-black text-white"
-                  : "text-gray-500 hover:text-luxury-black"
-              }`}
-            >
-              <Store className="w-3 h-3" />
-              <span>Boutique</span>
-            </button>
-            <button
-              onClick={() => setCurrentView("admin")}
-              className={`px-3 py-1 text-[10px] uppercase font-semibold tracking-widest transition-all duration-300 flex items-center gap-1 leading-none cursor-pointer ${
-                currentView === "admin"
-                  ? "bg-luxury-black text-white font-bold"
-                  : "text-gray-500 hover:text-luxury-black"
-              }`}
-            >
-              <Settings className="w-3 h-3" />
-              <span>Atelier Admin</span>
-            </button>
           </div>
         </div>
 

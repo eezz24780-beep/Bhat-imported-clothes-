@@ -129,17 +129,7 @@ export default function AdminLogin({ onLoginSuccess, onCancel }: AdminLoginProps
           </button>
         </form>
 
-        {/* Credentials hints card */}
-        <div className="bg-neutral-50 border border-neutral-150 p-4 space-y-2 text-left">
-          <div className="flex items-center gap-1.5 text-[8px] uppercase tracking-wider font-bold text-neutral-500 font-mono">
-            <Sparkles className="w-3 h-3 text-yellow-500" />
-            <span>Store Administrator Coordinates</span>
-          </div>
-          <p className="text-[9px] text-[#777] uppercase leading-relaxed font-mono">
-            Atelier Console credentials for sandbox evaluations:<br />
-            ID: <span className="font-bold text-black select-all">admin</span> · Code: <span className="font-bold text-black select-all">admin</span>
-          </p>
-        </div>
+
       </motion.div>
     </div>
   );

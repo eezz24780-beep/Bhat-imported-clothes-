@@ -14,6 +14,8 @@ import AdminPanel from "./components/AdminPanel";
 import FloatingBubbles from "./components/FloatingBubbles";
 import AccountModal from "./components/AccountModal";
 import AdminLogin from "./components/AdminLogin";
+import AboutPage from "./components/AboutPage";
+import ContactPage from "./components/ContactPage";
 
 export default function App() {
   // Master Synced Datastore states (syncs to LocalStorage for full persistence!)
@@ -72,7 +74,7 @@ export default function App() {
 
   // UI Control states
   const [activeCategory, setActiveCategory] = useState<string>("all");
-  const [currentView, setCurrentView] = useState<"shop" | "admin">("shop");
+  const [currentView, setCurrentView] = useState<"shop" | "admin" | "about" | "contact">("shop");
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   
   const [isCartOpen, setIsCartOpen] = useState(false);
@@ -352,6 +354,258 @@ export default function App() {
 
       <AnimatePresence mode="wait">
         {currentView === "shop" ? (
+          <motion.div
+            key="boutique-front"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.4 }}
+            className="flex flex-col"
+          >
+            {/* Cinematic Parallax Hero Banner */}
+            <section className="relative h-[100vh] flex items-center justify-center overflow-hidden bg-luxury-black">
+              {/* Backing image loop / elegant high-fashion landscape */}
+              <div className="absolute inset-0 z-0">
+                <img
+                  src="https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=1920&q=80"
+                  alt="High fashion background aesthetic"
+                  className="w-full h-full object-cover object-top opacity-35 scale-[1.03] filter blur-[1px]"
+                />
+                {/* Visual elegant vignette shadow */}
+                <div className="absolute inset-0 bg-gradient-to-b from-luxury-black/30 via-luxury-black/50 to-luxury-black/95 z-10" />
+              </div>
+
+              {/* Parallax typographic titles core */}
+              <div className="relative z-20 text-center max-w-3xl px-6 space-y-6 pt-16">
+                
+                <motion.div
+                  initial={{ y: 25, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{ duration: 0.7, delay: 0.2 }}
+                  className="inline-flex items-center gap-2 border border-white/25 px-4 py-1.5 bg-black/45 rounded-none shadow-sm backdrop-blur-md self-center justify-self-center mx-auto"
+                >
+                  <Award className="w-3.5 h-3.5 text-white/80" />
+                  <span className="text-[9px] uppercase tracking-[0.3em] font-medium text-white block mt-0.5 leading-none">
+                    Import Sourcing Atelier Est. 2026
+                  </span>
+                </motion.div>
+
+                <div className="space-y-2">
+                  <motion.h1
+                    initial={{ y: 30, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{ duration: 0.8, delay: 0.4 }}
+                    className="font-serif text-4xl sm:text-6xl tracking-wider text-white select-none leading-none"
+                  >
+                    BHAT ARCHIVAL
+                  </motion.h1>
+                  <motion.p
+                    initial={{ y: 30, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{ duration: 0.8, delay: 0.5 }}
+                    className="text-[10px] sm:text-xs uppercase tracking-[0.4em] text-gray-300 font-light"
+                  >
+                    Curators of Exclusive Sourced Global Couture
+                  </motion.p>
+                </div>
+
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.8, delay: 0.7 }}
+                  className="pt-6"
+                >
+                  <button
+                    onClick={() => {
+                      const el = document.getElementById("catalog-curation");
+                      el?.scrollIntoView({ behavior: "smooth" });
+                    }}
+                    className="group relative px-8 py-3.5 bg-white text-luxury-black text-[10px] uppercase tracking-[0.3em] font-bold overflow-hidden transition-all duration-500 hover:bg-luxury-black hover:text-white border border-white cursor-pointer"
+                  >
+                    <span className="relative z-10">Explore Collection</span>
+                    <div className="absolute inset-0 bg-luxury-black translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
+                  </button>
+                </motion.div>
+              </div>
+
+              {/* Scroll indicator animation */}
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 1.5, duration: 1 }}
+                className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-3"
+              >
+                <span className="text-[8px] uppercase tracking-[0.4em] text-gray-400 font-medium">Scroll to Discover</span>
+                <div className="w-[1px] h-12 bg-gradient-to-b from-white/40 to-transparent" />
+              </motion.div>
+            </section>
+
+            {/* Catalog Grid Section */}
+            <section id="catalog-curation" className="py-24 px-6 max-w-7xl mx-auto w-full space-y-16">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-gray-100 pb-12">
+                <div className="space-y-3">
+                  <div className="flex items-center gap-2 text-luxury-black/40">
+                    <Compass className="w-4 h-4" />
+                    <span className="text-[9px] uppercase tracking-[0.3em] font-bold">The Archive</span>
+                  </div>
+                  <h2 className="font-serif text-3xl tracking-tight text-luxury-black">Seasonal Curation</h2>
+                  <p className="text-xs text-gray-500 max-w-md leading-relaxed uppercase tracking-wider">
+                    Hand-selected imported silhouettes characterized by superior craftsmanship and timeless architectural integrity.
+                  </p>
+                </div>
+                
+                <div className="flex items-center gap-4 overflow-x-auto pb-2 md:pb-0 no-scrollbar">
+                  {["all", "outerwear", "knitwear", "tailoring", "accessories"].map((cat) => (
+                    <button
+                      key={cat}
+                      onClick={() => setActiveCategory(cat)}
+                      className={`whitespace-nowrap px-4 py-2 text-[10px] uppercase tracking-widest font-bold transition-all duration-300 border cursor-pointer ${
+                        activeCategory === cat
+                          ? "bg-luxury-black text-white border-luxury-black"
+                          : "bg-transparent text-gray-400 border-gray-100 hover:border-gray-300 hover:text-luxury-black"
+                      }`}
+                    >
+                      {cat}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-8 gap-y-16">
+                {filteredProducts.map((product, idx) => (
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    onQuickAdd={handleQuickAdd}
+                    onClick={() => setSelectedProduct(product)}
+                    isWishlisted={wishlist.includes(product.id)}
+                    onToggleWishlist={handleToggleWishlist}
+                    index={idx}
+                  />
+                ))}
+              </div>
+
+              {filteredProducts.length === 0 && (
+                <div className="py-32 text-center space-y-4">
+                  <Sparkles className="w-8 h-8 text-gray-200 mx-auto" />
+                  <p className="text-xs uppercase tracking-widest text-gray-400 font-medium">No archived pieces found in this category.</p>
+                </div>
+              )}
+            </section>
+
+            {/* Brand Values / Trust Section */}
+            <section className="bg-neutral-50 border-y border-gray-100 py-20 px-6">
+              <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div className="flex flex-col items-center text-center space-y-4">
+                  <div className="w-12 h-12 rounded-full bg-white shadow-sm flex items-center justify-center border border-gray-100">
+                    <Truck className="w-5 h-5 text-luxury-black" />
+                  </div>
+                  <h4 className="text-[11px] uppercase tracking-[0.2em] font-bold">Global Logistics</h4>
+                  <p className="text-[10px] text-gray-500 leading-relaxed uppercase tracking-widest px-4">Insured expedited transit from international ateliers directly to your doorstep.</p>
+                </div>
+                <div className="flex flex-col items-center text-center space-y-4">
+                  <div className="w-12 h-12 rounded-full bg-white shadow-sm flex items-center justify-center border border-gray-100">
+                    <Scale className="w-5 h-5 text-luxury-black" />
+                  </div>
+                  <h4 className="text-[11px] uppercase tracking-[0.2em] font-bold">Ethical Sourcing</h4>
+                  <p className="text-[10px] text-gray-500 leading-relaxed uppercase tracking-widest px-4">We maintain strict provenance standards, ensuring fair-trade and sustainable production.</p>
+                </div>
+                <div className="flex flex-col items-center text-center space-y-4">
+                  <div className="w-12 h-12 rounded-full bg-white shadow-sm flex items-center justify-center border border-gray-100">
+                    <ShieldCheck className="w-5 h-5 text-luxury-black" />
+                  </div>
+                  <h4 className="text-[11px] uppercase tracking-[0.2em] font-bold">Quality Mandate</h4>
+                  <p className="text-[10px] text-gray-500 leading-relaxed uppercase tracking-widest px-4">Every garment undergoes a rigorous 12-point inspection before archival release.</p>
+                </div>
+              </div>
+            </section>
+
+            {/* Footer with minimal aesthetics */}
+            <footer className="bg-luxury-black text-white py-20 px-6">
+              <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-white/10 pb-16">
+                <div className="md:col-span-2 space-y-6">
+                  <div className="flex flex-col">
+                    <span className="font-serif text-2xl tracking-[0.3em]">BHAT</span>
+                    <span className="text-[9px] uppercase tracking-[0.4em] text-gray-500 font-light">Imported Clothes</span>
+                  </div>
+                  <p className="text-[10px] text-gray-400 max-w-sm leading-relaxed uppercase tracking-widest">
+                    A destination for the discerning individual, offering a curated selection of international high-fashion imports that transcend seasonal trends.
+                  </p>
+                </div>
+                
+                <div className="space-y-6">
+                  <h5 className="text-[11px] uppercase tracking-widest font-bold">Concierge</h5>
+                  <ul className="space-y-3 text-[10px] uppercase tracking-widest text-gray-500">
+                    <li><a href="#" className="hover:text-white transition-colors">Shipping Registry</a></li>
+                    <li><a href="#" className="hover:text-white transition-colors">Returns & Exchanges</a></li>
+                    <li><a href="#" className="hover:text-white transition-colors">Size Manifesto</a></li>
+                    <li><a href="#" className="hover:text-white transition-colors">Contact Atelier</a></li>
+                  </ul>
+                </div>
+
+                <div className="space-y-6">
+                  <h5 className="text-[11px] uppercase tracking-widest font-bold">The House</h5>
+                  <ul className="space-y-3 text-[10px] uppercase tracking-widest text-gray-500">
+                    <li><a href="#" className="hover:text-white transition-colors">Our Provenance</a></li>
+                    <li><a href="#" className="hover:text-white transition-colors">Atelier Locations</a></li>
+                    <li><a href="#" className="hover:text-white transition-colors">Terms of Carriage</a></li>
+                    <li><a href="#" className="hover:text-white transition-colors">Privacy Encryption</a></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div className="max-w-7xl mx-auto pt-10 flex flex-col md:flex-row justify-between items-center gap-6">
+                <p className="text-[9px] uppercase tracking-widest text-gray-600 font-mono">
+                  &copy; 2026 BHAT IMPORTED CLOTHES. ALL RIGHTS RESERVED.
+                </p>
+                <div className="flex items-center gap-6">
+                  <div className="flex items-center gap-2">
+                    <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+                    <span className="text-[9px] uppercase tracking-widest text-gray-600 font-mono">System Secure</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <ShieldCheck className="w-3.5 h-3.5 text-gray-600" />
+                    <span className="text-[9px] uppercase tracking-widest text-gray-600 font-mono">SSL Encrypted</span>
+                  </div>
+                </div>
+              </div>
+            </footer>
+          </motion.div>
+        ) : currentView === "about" ? (
+          <div className="pt-24 min-h-screen">
+            <AboutPage onBack={() => setCurrentView("shop")} />
+          </div>
+        ) : currentView === "contact" ? (
+          <div className="pt-24 min-h-screen">
+            <ContactPage onBack={() => setCurrentView("shop")} />
+          </div>
+        ) : (
+          <motion.div
+            key="admin-console"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.4 }}
+          >
+            {!isAdminAuthenticated ? (
+              <AdminLogin
+                onLoginSuccess={handleAdminLoginSuccess}
+                onCancel={() => setCurrentView("shop")}
+              />
+            ) : (
+              <AdminPanel
+                products={products}
+                orders={orders}
+                coupons={coupons}
+                onUpdateProducts={setProducts}
+                onUpdateOrders={setOrders}
+                onUpdateCoupons={setCoupons}
+                onLogout={handleAdminLogout}
+              />
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
           <motion.div
             key="boutique-front"
             initial={{ opacity: 0 }}
